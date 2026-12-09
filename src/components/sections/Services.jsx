@@ -152,13 +152,10 @@ export default function Services({ onSelectService }) {
                   >
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between mb-5">
+                        <div className="mb-5">
                           <div className="w-11 h-11 rounded-xl bg-beige/80 dark:bg-[#23211E] text-charcoal dark:text-cream flex items-center justify-center group-hover:bg-coral/10 group-hover:text-coral transition-colors duration-300">
                             <Icon className="w-5 h-5" strokeWidth={1.8} />
                           </div>
-                          <span className="font-display text-xs font-bold text-muted/55 dark:text-[#A8A29A]/55 tracking-wider">
-                            {service.number}
-                          </span>
                         </div>
 
                         <h3 className="font-display text-lg sm:text-xl font-bold text-charcoal dark:text-cream mb-2">

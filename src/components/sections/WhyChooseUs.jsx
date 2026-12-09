@@ -9,7 +9,6 @@ import {
   MessageSquareHeart,
   Gem,
   Zap,
-  ChevronsRight,
 } from 'lucide-react';
 import { WHY_CHOOSE_US } from '../../data/content';
 import SectionHeader from '../common/SectionHeader';
@@ -89,7 +88,6 @@ export default function WhyChooseUs() {
         <div className="max-w-2xl mx-auto text-center mb-14">
           <SectionHeader
             eyebrow={WHY_CHOOSE_US.eyebrow}
-            eyebrowIcon={<ChevronsRight className="w-3.5 h-3.5 text-coral" />}
             title={WHY_CHOOSE_US.heading}
           />
           <p className="mt-4 text-sm sm:text-base text-muted dark:text-[#A8A29A] leading-relaxed">

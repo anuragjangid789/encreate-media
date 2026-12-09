@@ -21,11 +21,11 @@ export const NAV_LINKS = [
 ];
 
 export const MARQUEE_WORDS = [
-  'CREATE.',
-  'INNOVATE.',
-  'INSPIRE.',
-  'CONNECT.',
-  'GROW.',
+  'CREATE',
+  'INNOVATE',
+  'INSPIRE',
+  'CONNECT',
+  'GROW',
 ];
 
 export const HERO_CONTENT = {

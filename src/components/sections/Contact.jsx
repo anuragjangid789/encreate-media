@@ -12,6 +12,7 @@ import {
   MessageCircle,
   Check,
   Loader2,
+  ChevronDown,
 } from 'lucide-react';
 import { CONTACT_CONTENT } from '../../data/content';
 
@@ -224,18 +225,24 @@ export default function Contact({ selectedService = '' }) {
               </div>
 
               <div className="contact-field">
-                <select
-                  aria-label="Service Interested In"
-                  {...register('service')}
-                  className={inputBase}
-                >
-                  <option value="">Service Interested In *</option>
-                  {CONTACT_CONTENT.servicesOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    aria-label="Service Interested In"
+                    {...register('service')}
+                    className={`${inputBase} appearance-none pr-10 cursor-pointer`}
+                  >
+                    <option value="">Service Interested In *</option>
+                    {CONTACT_CONTENT.servicesOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pointer-events-none w-4 h-4 text-muted dark:text-[#A8A29A] absolute right-4 top-1/2 -translate-y-1/2"
+                  />
+                </div>
                 {errors.service && (
                   <p className="mt-1 text-xs text-coral">{errors.service.message}</p>
                 )}
@@ -270,7 +277,7 @@ export default function Contact({ selectedService = '' }) {
                 <button
                   type="submit"
                   disabled={submitState === 'loading'}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ochre hover:bg-ochre-hover disabled:opacity-70 text-white text-xs sm:text-sm font-semibold px-7 py-3.5 transition-all duration-200 shadow-sm min-w-[176px]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-coral hover:bg-coral-hover disabled:opacity-70 text-white text-xs sm:text-sm font-semibold px-7 py-3.5 transition-all duration-200 shadow-lg shadow-coral/25 min-w-[176px]"
                 >
                   {submitState === 'loading' && (
                     <>

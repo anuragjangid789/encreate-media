@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { NAV_LINKS } from '../../data/content';
+import logo from '../../assets/logo.png';
+import logoDark from '../../assets/logo 2.png';
 import MagneticButton from '../common/MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -196,12 +198,22 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12 h-20 flex items-center justify-between">
-        {/* Wordmark */}
+        {/* Company Logo */}
         <a
           href="#home"
-          className="nav-stagger font-display text-sm sm:text-base font-extrabold tracking-[0.04em] uppercase text-charcoal dark:text-cream whitespace-nowrap"
+          aria-label="Encreate Media Home"
+          className="nav-stagger inline-flex items-center shrink-0"
         >
-          ENCREATE MEDIA
+          <img
+            src={logo}
+            alt="Encreate Media"
+            className="h-[51px] sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left block dark:hidden"
+          />
+          <img
+            src={logoDark}
+            alt="Encreate Media"
+            className="h-[51px] sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left hidden dark:block"
+          />
         </a>
 
         {/* Center Navigation Links */}
@@ -263,9 +275,16 @@ export default function Navbar() {
         className="fixed inset-0 z-50 bg-cream/98 dark:bg-[#0E0E0E]/98 backdrop-blur-xl flex flex-col justify-between p-6 md:hidden opacity-0 invisible"
       >
         <div className="flex items-center justify-between h-14">
-          <span className="font-display text-base font-extrabold tracking-[0.04em] uppercase text-charcoal dark:text-cream">
-            ENCREATE MEDIA
-          </span>
+          <img
+            src={logo}
+            alt="Encreate Media"
+            className="h-[51px] w-auto object-contain block dark:hidden"
+          />
+          <img
+            src={logoDark}
+            alt="Encreate Media"
+            className="h-[51px] w-auto object-contain hidden dark:block"
+          />
           <button
             type="button"
             aria-label="Close navigation menu"

@@ -2,31 +2,10 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import {
-  Shirt,
-  Utensils,
-  Building2,
-  HeartPulse,
-  GraduationCap,
-  Cpu,
-  ShoppingBag,
-  Rocket,
-} from 'lucide-react';
 import { INDUSTRIES } from '../../data/content';
 import SectionHeader from '../common/SectionHeader';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const ICON_MAP = {
-  shirt: Shirt,
-  utensils: Utensils,
-  building: Building2,
-  'heart-pulse': HeartPulse,
-  'graduation-cap': GraduationCap,
-  cpu: Cpu,
-  'shopping-bag': ShoppingBag,
-  rocket: Rocket,
-};
 
 export default function Industries() {
   const sectionRef = useRef(null);
@@ -36,16 +15,15 @@ export default function Industries() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.industry-card', {
-          y: 28,
-          scale: 0.92,
+        gsap.from('.industry-row', {
+          y: 24,
           opacity: 0,
           duration: 0.6,
-          stagger: { amount: 0.4, from: 'start' },
-          ease: 'back.out(1.4)',
+          stagger: 0.06,
+          ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: '.industries-grid',
+            trigger: '.industries-list',
             start: 'top 84%',
             once: true,
           },
@@ -56,31 +34,34 @@ export default function Industries() {
   );
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-20">
+    <section ref={sectionRef} className="py-16 md:py-24">
       <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
         <SectionHeader
           eyebrow={INDUSTRIES.eyebrow}
           title={INDUSTRIES.heading}
-          className="mb-12"
+          className="mb-14"
         />
 
-        <div className="industries-grid grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-          {INDUSTRIES.items.map((item) => {
-            const Icon = ICON_MAP[item.icon] || Rocket;
-            return (
-              <div
-                key={item.id}
-                className="industry-card group rounded-2xl bg-beige/70 dark:bg-[#191816] hover:bg-beige dark:hover:bg-[#22201D] border border-charcoal/5 dark:border-white/10 p-5 sm:p-6 flex flex-col items-center text-center gap-3 transition-all duration-250 hover:-translate-y-1"
-              >
-                <div className="w-11 h-11 rounded-full bg-cream dark:bg-[#262421] text-charcoal dark:text-cream flex items-center justify-center group-hover:bg-coral group-hover:text-white transition-colors duration-250 shadow-sm">
-                  <Icon className="w-5 h-5" strokeWidth={1.8} />
-                </div>
-                <span className="font-display text-sm font-bold text-charcoal dark:text-cream">
-                  {item.label}
-                </span>
-              </div>
-            );
-          })}
+        <div className="industries-list grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16">
+          {INDUSTRIES.items.map((item, idx) => (
+            <div
+              key={item.id}
+              className="industry-row group relative py-5 border-b border-charcoal/10 dark:border-white/10 flex items-baseline justify-between gap-4"
+            >
+              <span className="font-display text-lg sm:text-xl font-bold text-charcoal dark:text-cream transition-all duration-300 group-hover:translate-x-2 group-hover:text-coral">
+                {item.label}
+              </span>
+
+              <span className="font-display text-xs font-bold tracking-[0.14em] text-ochre/80 group-hover:text-coral transition-colors duration-300">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+
+              <span
+                aria-hidden="true"
+                className="absolute bottom-[-1px] left-0 h-[1.5px] w-0 bg-coral transition-all duration-300 group-hover:w-full"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>

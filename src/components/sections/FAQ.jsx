@@ -45,7 +45,7 @@ export default function FAQ() {
           className="mb-12"
         />
 
-        <div className="faq-list max-w-3xl mx-auto space-y-3.5">
+        <div className="faq-list space-y-3.5">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (

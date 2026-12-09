@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { FOOTER_CONTENT, NAV_LINKS, SERVICES } from '../../data/content';
+import logo from '../../assets/logo.png';
+import logoDark from '../../assets/logo 2.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,10 +69,17 @@ export default function Footer() {
         {/* Top Multi-Column Row */}
         <div className="footer-reveal grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-charcoal/10 dark:border-white/10">
           <div className="md:col-span-5">
-            <a href="#home" className="inline-block group">
-              <span className="font-display font-extrabold text-base tracking-[0.04em] uppercase text-charcoal dark:text-cream group-hover:text-coral transition-colors duration-200">
-                ENCREATE MEDIA
-              </span>
+            <a href="#home" aria-label="Encreate Media Home" className="inline-block">
+              <img
+                src={logo}
+                alt="Encreate Media"
+                className="h-[51px] sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left block dark:hidden"
+              />
+              <img
+                src={logoDark}
+                alt="Encreate Media"
+                className="h-[51px] sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left hidden dark:block"
+              />
             </a>
 
             <p className="mt-4 text-xs sm:text-sm text-muted dark:text-[#A8A29A] leading-relaxed max-w-sm">

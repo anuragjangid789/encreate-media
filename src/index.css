@@ -47,6 +47,10 @@
   display: block;
 }
 
+.split-line-mask:not(:last-child) {
+  margin-bottom: 0.16em;
+}
+
 /* Organic blob mask for About Us studio photo */
 .blob-mask {
   border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%;

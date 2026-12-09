@@ -11,6 +11,11 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function useLenis() {
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -27,6 +32,8 @@ export function useLenis() {
       wheelMultiplier: 0.9,
       touchMultiplier: 1.5,
     });
+
+    lenis.scrollTo(0, { immediate: true });
 
     lenis.on('scroll', ScrollTrigger.update);
 

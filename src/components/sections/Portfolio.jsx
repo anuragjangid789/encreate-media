@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Play, ArrowRight } from 'lucide-react';
-import { PORTFOLIO_CATEGORIES, PORTFOLIO_ITEMS } from '../../data/content';
+import { PORTFOLIO_ITEMS } from '../../data/content';
 import SectionHeader from '../common/SectionHeader';
 import CustomCursor from '../common/CustomCursor';
 import MagneticButton from '../common/MagneticButton';
@@ -14,12 +14,6 @@ export default function Portfolio() {
   const sectionRef = useRef(null);
   const cursorRef = useRef(null);
   const [cursorVisible, setCursorVisible] = useState(false);
-  const [activeCategory, setActiveCategory] = useState('All Projects');
-
-  const filteredItems =
-    activeCategory === 'All Projects'
-      ? PORTFOLIO_ITEMS
-      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
 
   // Floating "VIEW" cursor tracking with gsap.quickTo
   useEffect(() => {
@@ -49,20 +43,6 @@ export default function Portfolio() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.portfolio-filter-btn', {
-          y: 16,
-          opacity: 0,
-          duration: 0.5,
-          stagger: 0.04,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.portfolio-filters',
-            start: 'top 88%',
-            once: true,
-          },
-        });
-
         gsap.from('.portfolio-card', {
           y: 44,
           scale: 0.97,
@@ -108,32 +88,11 @@ export default function Portfolio() {
         <SectionHeader
           eyebrow="OUR WORK — PORTFOLIO"
           title="Ideas We've Brought to Life."
-          className="mb-8"
+          className="mb-12"
         />
 
-        {/* Category Filter Pills */}
-        <div className="portfolio-filters flex flex-wrap items-center justify-center gap-2 mb-12">
-          {PORTFOLIO_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`portfolio-filter-btn rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
-                  isActive
-                    ? 'bg-charcoal dark:bg-cream text-cream dark:text-charcoal shadow-sm'
-                    : 'bg-beige/70 dark:bg-[#191816] text-charcoal/80 dark:text-cream/75 hover:bg-beige dark:hover:bg-[#24221F]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-
         <div className="portfolio-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {filteredItems.map((item, idx) => (
+          {PORTFOLIO_ITEMS.map((item, idx) => (
             <a
               key={item.id}
               href="#contact"

@@ -55,20 +55,6 @@ export default function About() {
             '-=0.75'
           );
 
-        // Vision & Mission card staggered reveal
-        gsap.from('.about-vm-card', {
-          y: 28,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.14,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.about-vm-grid',
-            start: 'top 86%',
-            once: true,
-          },
-        });
       });
 
       // Scrubbed parallax on background sand blobs
@@ -108,26 +94,6 @@ export default function About() {
                 loading="lazy"
                 className="w-full h-auto object-contain block"
               />
-            </div>
-
-            {/* Vision & Mission Compact Cards */}
-            <div className="about-vm-grid mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="about-vm-card rounded-2xl bg-beige/75 dark:bg-[#191816] border border-charcoal/5 dark:border-white/10 p-5">
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-ochre mb-1.5">
-                  Our Vision
-                </span>
-                <p className="text-xs text-charcoal/85 dark:text-cream/80 leading-relaxed">
-                  {ABOUT_CONTENT.vision}
-                </p>
-              </div>
-              <div className="about-vm-card rounded-2xl bg-beige/75 dark:bg-[#191816] border border-charcoal/5 dark:border-white/10 p-5">
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-ochre mb-1.5">
-                  Our Mission
-                </span>
-                <p className="text-xs text-charcoal/85 dark:text-cream/80 leading-relaxed">
-                  {ABOUT_CONTENT.mission}
-                </p>
-              </div>
             </div>
           </div>
 

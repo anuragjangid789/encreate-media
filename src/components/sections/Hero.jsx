@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import SplitType from 'split-type';
 import { ArrowRight } from 'lucide-react';
 import { HERO_CONTENT } from '../../data/content';
 import heroImage from '../../assets/hero-image.webp';
@@ -21,19 +20,6 @@ export default function Hero() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const split = new SplitType(headlineRef.current, {
-          types: 'lines',
-          lineClass: 'split-line',
-        });
-
-        // Wrap each line in an overflow-hidden mask for clean upward reveal
-        split.lines?.forEach((line) => {
-          const wrapper = document.createElement('span');
-          wrapper.className = 'split-line-mask';
-          line.parentNode?.insertBefore(wrapper, line);
-          wrapper.appendChild(line);
-        });
-
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
         tl.fromTo(
@@ -42,11 +28,12 @@ export default function Hero() {
           { scale: 1, borderRadius: '28px', opacity: 1, duration: 1.1 }
         )
           .from(
-            split.lines,
+            headlineRef.current,
             {
-              yPercent: 105,
+              y: 28,
+              opacity: 0,
               duration: 0.85,
-              stagger: 0.08,
+              clearProps: 'transform,opacity',
             },
             '-=0.75'
           )
@@ -89,7 +76,6 @@ export default function Hero() {
         });
 
         return () => {
-          split.revert();
           desktopMm.revert();
         };
       });
@@ -113,10 +99,10 @@ export default function Hero() {
         className="hero-blob-right pointer-events-none absolute bottom-4 -right-24 w-80 h-80 rounded-full bg-sand/80 dark:bg-[#161513] -z-10"
       />
 
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
+      <div className="max-w-[1560px] mx-auto px-2 sm:px-3 md:px-4">
         <div
           ref={cardRef}
-          className="relative overflow-hidden rounded-[28px] bg-cinema h-[500px] sm:h-[560px] md:h-[620px] flex flex-col items-center justify-start shadow-[0_24px_60px_rgba(18,18,18,0.16)]"
+          className="relative overflow-hidden rounded-[28px] bg-cinema h-[520px] sm:h-[580px] md:h-[650px] flex flex-col items-center justify-start shadow-[0_24px_60px_rgba(18,18,18,0.16)]"
         >
           {/* Showcase Image anchored to bottom, above black background */}
           <div className="hero-fade-up pointer-events-none absolute inset-x-0 bottom-0 top-0 z-10 flex items-end justify-center">
@@ -124,20 +110,20 @@ export default function Hero() {
               ref={mediaRef}
               src={heroImage}
               alt="Encreate Media creative production showcase"
-              className="w-[92%] sm:w-[90%] h-auto max-h-full object-contain object-bottom translate-y-[12%] block"
+              className="w-[78%] sm:w-[75%] h-auto max-h-full object-contain object-bottom translate-y-[12%] block"
             />
           </div>
 
           {/* Hero Content (above image) */}
-          <div className="relative z-20 max-w-3xl mx-auto text-center px-6 sm:px-12 pt-10 sm:pt-12">
+          <div className="relative z-20 max-w-3xl mx-auto text-center px-6 sm:px-12 pt-8 sm:pt-11">
             <h1
               ref={headlineRef}
-              className="font-display text-2xl sm:text-4xl md:text-[42px] lg:text-[46px] font-extrabold uppercase text-white leading-[1.1] tracking-[-0.02em]"
+              className="font-display text-2xl sm:text-4xl md:text-[42px] lg:text-[46px] font-extrabold uppercase text-white !leading-[1.08] tracking-[0.02em]"
             >
               {HERO_CONTENT.headline}
             </h1>
 
-            <div className="hero-fade-up mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="hero-fade-up mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <MagneticButton
                 as="a"
                 href="#portfolio"
