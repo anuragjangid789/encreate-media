@@ -2,8 +2,9 @@ import { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Play } from 'lucide-react';
+import { Play, ArrowRight } from 'lucide-react';
 import { PORTFOLIO_SETS, PORTFOLIO_TABS } from '../../data/portfolioMedia';
+import { CONTACT_CONTENT } from '../../data/content';
 import SectionHeader from '../common/SectionHeader';
 import CustomCursor from '../common/CustomCursor';
 import PortfolioLightbox from '../common/PortfolioLightbox';
@@ -138,10 +139,10 @@ export default function Portfolio() {
         {/* Video Bento Collage OR Natural Masonry for Image/Mixed Tabs */}
         <div
           key={activeTab}
-          className={`portfolio-collage max-w-[1040px] mx-auto ${
+          className={`portfolio-collage max-w-[960px] mx-auto ${
             activeTab === 'logo-design' || activeTab === 'product-shoot'
               ? 'columns-2 sm:columns-3 lg:columns-4 gap-2.5 sm:gap-3.5 space-y-2.5 sm:space-y-3.5'
-              : 'grid grid-cols-2 lg:grid-cols-4 auto-rows-[130px] sm:auto-rows-[195px] grid-flow-dense gap-2.5 sm:gap-3.5'
+              : 'grid grid-cols-2 lg:grid-cols-4 auto-rows-[120px] sm:auto-rows-[175px] grid-flow-dense gap-2.5 sm:gap-3.5'
           }`}
         >
           {visibleItems.map((item, idx) => {
@@ -153,6 +154,8 @@ export default function Portfolio() {
 
             const cardLayoutClass = isMasonry
               ? 'break-inside-avoid w-full'
+              : item.spanLarge
+              ? 'col-span-2 row-span-2 w-full h-full'
               : `${
                   isLandscape
                     ? 'col-span-2 row-span-1'
@@ -222,6 +225,40 @@ export default function Portfolio() {
               </button>
             );
           })}
+        </div>
+
+        {/* Always-Visible Editorial Copy Below Collage */}
+        <div className="max-w-3xl mx-auto mt-12 sm:mt-14 text-center px-2">
+          <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-charcoal dark:text-cream tracking-[-0.02em]">
+            Our Work Speaks for Itself
+          </h3>
+
+          <p className="mt-4 text-sm sm:text-base text-muted dark:text-[#A8A29A] leading-relaxed">
+            Explore a selection of our creative social media campaigns, brand promotions, and engaging video content.
+          </p>
+          <p className="mt-2.5 text-sm sm:text-base text-muted dark:text-[#A8A29A] leading-relaxed">
+            These are just a few examples of how we help brands build their presence, connect with audiences, and create meaningful digital experiences.
+          </p>
+
+          <div className="mt-6 pt-6 border-t border-charcoal/10 dark:border-white/10">
+            <p className="font-display text-base sm:text-lg font-bold text-charcoal dark:text-cream">
+              Want to explore more of our work?
+            </p>
+            <p className="mt-1.5 text-sm text-muted dark:text-[#A8A29A] leading-relaxed">
+              Get in touch with us to discover more campaigns and discuss how we can bring your brand&apos;s vision to life.
+            </p>
+            <a
+              href={`https://wa.me/${CONTACT_CONTENT.whatsappNumber}?text=${encodeURIComponent(
+                "Hi Encreate Media, I'd like to explore more of your work and discuss a project for my brand."
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-coral hover:bg-coral-hover text-white text-xs sm:text-sm font-semibold px-6 py-3 transition-colors duration-200 shadow-md shadow-coral/20"
+            >
+              Get in Touch
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
 

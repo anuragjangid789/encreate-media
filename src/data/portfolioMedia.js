@@ -17,8 +17,12 @@ const VIDEO_METADATA = {
     description: 'Scripted conversational narrative built for high audience retention.',
   },
   'VIKAPR-3T FR.webm': {
-    title: 'VIKAPR — Product Ad Film',
+    title: 'VIKAPR — Social Campaign',
     description: 'Precision product cinematography highlighting form, texture, and motion.',
+  },
+  'video 1.webm': {
+    title: 'Featured Brand Showcase',
+    description: 'Flagship creative production and visual storytelling by Encreate Media.',
   },
 };
 
@@ -27,6 +31,7 @@ function buildPortfolioMedia() {
   const logoDesign = [];
   const productShoot = [];
   const socialMedia = [];
+  let featuredVideo = null;
 
   const entries = Object.entries(rawMediaModules).sort(([a], [b]) =>
     a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
@@ -45,7 +50,16 @@ function buildPortfolioMedia() {
     const isVideo = fileName.toLowerCase().endsWith('.webm');
     const type = isVideo ? 'video' : 'image';
 
-    if (lower.includes('/logo disign/')) {
+    if (fileName === 'video 1.webm') {
+      const meta = VIDEO_METADATA[fileName];
+      featuredVideo = {
+        id: 'featured-video-1',
+        type,
+        src,
+        category: 'Featured Work',
+        ...meta,
+      };
+    } else if (lower.includes('/logo disign/')) {
       const meta = VIDEO_METADATA[fileName] || {
         title: `Logo Design #${logoDesign.length + 1}`,
         description: 'Custom brand mark, identity system, and visual exploration.',
@@ -66,7 +80,7 @@ function buildPortfolioMedia() {
         category: 'Product Shoot & Campaign',
         description: 'Studio product photography and commercial campaign visual.',
       });
-    } else if (lower.includes('/social media/')) {
+    } else if (lower.includes('/social media/') || fileName === 'VIKAPR-3T FR.webm') {
       const match = fileName.match(/(\d+)/);
       const num = match ? match[1] : socialMedia.length + 1;
       const meta = VIDEO_METADATA[fileName] || {
@@ -95,24 +109,26 @@ function buildPortfolioMedia() {
     }
   }
 
-  // Order "All Videos" so 4 portraits -> 2 landscapes side-by-side -> 4 portraits form a 100% flush rectangle
+  // Order "All Videos" (6 videos) for a 100% flush 4x3 Bento grid:
+  // Row 1-2: 4 portraits | Row 3: 2 landscapes side-by-side
   const nehaAd = adFilm.find((i) => i.title === 'Storytelling Ad Film');
-  const vikaprAd = adFilm.find((i) => i.title === 'VIKAPR — Product Ad Film');
+  const vikaprAd = socialMedia.find((i) => i.title === 'VIKAPR — Social Campaign');
   const airLogo = logoDesign.find((i) => i.type === 'video');
   const melbourneSocial = socialMedia.find((i) => i.title === 'Melbourne Brand Story');
-  const socialReels = socialMedia.filter((i) => i !== melbourneSocial);
+  const socialReels = socialMedia.filter(
+    (i) => i !== melbourneSocial && i !== vikaprAd
+  );
+
+  const vikaprSquare = vikaprAd ? { ...vikaprAd, spanLarge: true } : null;
 
   const all = [
+    featuredVideo,
     nehaAd,
     melbourneSocial,
-    socialReels[0],
-    socialReels[1],
-    vikaprAd,
     airLogo,
+    vikaprSquare,
     socialReels[2],
     socialReels[3],
-    socialReels[4],
-    socialReels[5],
   ].filter(Boolean);
 
   return {
