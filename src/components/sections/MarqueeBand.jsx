@@ -62,13 +62,13 @@ export default function MarqueeBand() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="py-5 border-y border-charcoal/10 dark:border-white/10 bg-sand/55 dark:bg-[#151413] overflow-hidden select-none"
+      className="py-3.5 sm:py-5 border-y border-charcoal/10 dark:border-white/10 bg-sand/55 dark:bg-[#151413] overflow-hidden select-none"
     >
-      <div ref={trackRef} className="flex items-center gap-8 w-max whitespace-nowrap">
+      <div ref={trackRef} className="flex items-center gap-6 sm:gap-8 w-max whitespace-nowrap">
         {repeatedWords.map((word, idx) => (
           <span
             key={`${word}-${idx}`}
-            className="inline-flex items-center gap-8 font-display text-sm sm:text-base font-extrabold tracking-[0.14em] uppercase text-charcoal/80 dark:text-cream/80"
+            className="inline-flex items-center gap-6 sm:gap-8 font-display text-xs sm:text-base font-extrabold tracking-[0.14em] uppercase text-charcoal/80 dark:text-cream/80"
           >
             <span>{word}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-coral" />

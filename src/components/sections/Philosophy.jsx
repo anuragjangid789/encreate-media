@@ -28,15 +28,8 @@ export default function Philosophy() {
           gsap.set(words[0], { opacity: 1, x: 10 });
         }
 
-        ScrollTrigger.create({
-          trigger: splitGridRef.current,
-          start: 'top 18%',
-          end: 'bottom 72%',
-          pin: leftColRef.current,
-          pinSpacing: true,
-        });
-
         cards.forEach((card, idx) => {
+          const activeWordIdx = Math.min(idx, words.length - 1);
           ScrollTrigger.create({
             trigger: card,
             start: 'top 58%',
@@ -44,8 +37,8 @@ export default function Philosophy() {
             onEnter: () => {
               words.forEach((w, wIdx) => {
                 gsap.to(w, {
-                  opacity: wIdx === idx ? 1 : 0.25,
-                  x: wIdx === idx ? 10 : 0,
+                  opacity: wIdx === activeWordIdx ? 1 : 0.25,
+                  x: wIdx === activeWordIdx ? 10 : 0,
                   duration: 0.35,
                   ease: 'power2.out',
                 });
@@ -54,8 +47,8 @@ export default function Philosophy() {
             onEnterBack: () => {
               words.forEach((w, wIdx) => {
                 gsap.to(w, {
-                  opacity: wIdx === idx ? 1 : 0.25,
-                  x: wIdx === idx ? 10 : 0,
+                  opacity: wIdx === activeWordIdx ? 1 : 0.25,
+                  x: wIdx === activeWordIdx ? 10 : 0,
                   duration: 0.35,
                   ease: 'power2.out',
                 });
@@ -126,15 +119,15 @@ export default function Philosophy() {
     <section
       id="philosophy"
       ref={sectionRef}
-      className="py-16 md:py-24 overflow-hidden"
+      className="py-12 md:py-24 overflow-x-clip"
     >
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
         {/* Top Heading Block */}
-        <div className="philosophy-header max-w-3xl mb-14 md:mb-16">
+        <div className="philosophy-header max-w-3xl mb-10 md:mb-16">
           <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted dark:text-[#A8A29A] mb-3">
             {PHILOSOPHY_CONTENT.eyebrow}
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-[46px] font-extrabold text-charcoal dark:text-cream leading-[1.12] tracking-[-0.02em]">
+          <h2 className="font-display text-2xl sm:text-4xl md:text-[46px] font-extrabold text-charcoal dark:text-cream leading-[1.12] tracking-[-0.02em]">
             {PHILOSOPHY_CONTENT.heading}
           </h2>
           <p className="mt-3 text-sm sm:text-base font-medium text-charcoal/75 dark:text-cream/75">
@@ -149,15 +142,15 @@ export default function Philosophy() {
         {/* Asymmetric 2-Column Split */}
         <div
           ref={splitGridRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start"
         >
           {/* Left: Massive Stacked Typography + Curved Dashed Arrow */}
-          <div ref={leftColRef} className="lg:col-span-6 relative">
+          <div ref={leftColRef} className="lg:col-span-6 lg:sticky lg:top-28 relative">
             <div className="flex flex-col select-none">
               {PHILOSOPHY_CONTENT.words.map((word) => (
                 <span
                   key={word}
-                  className="philosophy-word font-display text-5xl sm:text-6xl xl:text-[68px] font-extrabold uppercase text-charcoal dark:text-cream leading-[1.03] tracking-[-0.03em]"
+                  className="philosophy-word font-display text-4xl sm:text-6xl xl:text-[68px] font-extrabold uppercase text-charcoal dark:text-cream leading-[1.03] tracking-[-0.03em]"
                 >
                   {word}
                 </span>

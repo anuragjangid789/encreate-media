@@ -37,15 +37,15 @@ export default function FAQ() {
   );
 
   return (
-    <section id="faq" ref={sectionRef} className="py-16 md:py-20">
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
+    <section id="faq" ref={sectionRef} className="py-12 md:py-20">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
         <SectionHeader
           eyebrow="FREQUENTLY ASKED QUESTIONS"
           title="Clarity Before We Create."
-          className="mb-12"
+          className="mb-9 sm:mb-12"
         />
 
-        <div className="faq-list space-y-3.5">
+        <div className="faq-list space-y-3 sm:space-y-3.5">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -57,9 +57,9 @@ export default function FAQ() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left"
+                  className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left"
                 >
-                  <span className="font-display text-base sm:text-lg font-bold text-charcoal dark:text-cream">
+                  <span className="font-display text-sm sm:text-lg font-bold text-charcoal dark:text-cream">
                     {item.question}
                   </span>
                   <span className="w-8 h-8 rounded-full bg-beige dark:bg-[#23211E] flex items-center justify-center text-charcoal dark:text-cream shrink-0">

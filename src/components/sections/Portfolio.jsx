@@ -2,11 +2,11 @@ import { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Play, ArrowRight } from 'lucide-react';
-import { PORTFOLIO_ITEMS } from '../../data/content';
+import { Play } from 'lucide-react';
+import { PORTFOLIO_SETS, PORTFOLIO_TABS } from '../../data/portfolioMedia';
 import SectionHeader from '../common/SectionHeader';
 import CustomCursor from '../common/CustomCursor';
-import MagneticButton from '../common/MagneticButton';
+import PortfolioLightbox from '../common/PortfolioLightbox';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +14,46 @@ export default function Portfolio() {
   const sectionRef = useRef(null);
   const cursorRef = useRef(null);
   const [cursorVisible, setCursorVisible] = useState(false);
+  const [activeTab, setActiveTab] = useState('all');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [orientations, setOrientations] = useState({});
+
+  const visibleItems = PORTFOLIO_SETS[activeTab] || PORTFOLIO_SETS.all;
+
+  useEffect(() => {
+    const id = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 120);
+    return () => clearTimeout(id);
+  }, [activeTab, orientations]);
+
+  // On touch/mobile devices, auto-play videos gently as they enter viewport
+  useEffect(() => {
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+    if (!isTouchDevice) return undefined;
+
+    const videos = Array.from(
+      document.querySelectorAll('.portfolio-collage video')
+    );
+    if (videos.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    videos.forEach((v) => observer.observe(v));
+    return () => observer.disconnect();
+  }, [activeTab]);
 
   // Floating "VIEW" cursor tracking with gsap.quickTo
   useEffect(() => {
@@ -44,117 +84,180 @@ export default function Portfolio() {
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from('.portfolio-card', {
-          y: 44,
+          y: 30,
           scale: 0.97,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.1,
+          duration: 0.65,
+          stagger: 0.05,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: '.portfolio-grid',
-            start: 'top 82%',
+            trigger: '.portfolio-collage',
+            start: 'top 84%',
             once: true,
           },
         });
-      });
-
-      // Subtle scrubbed parallax offset on center column cards on desktop
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          '.portfolio-card-center',
-          { y: 24 },
-          {
-            y: -14,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.portfolio-grid',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-            },
-          }
-        );
       });
     },
     { scope: sectionRef }
   );
 
+  const handleVideoHover = (e, play) => {
+    const video = e.currentTarget.querySelector('video');
+    if (!video) return;
+    if (play) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
+
+  const handleLoadedMetadata = (id, e) => {
+    const { videoWidth, videoHeight } = e.currentTarget;
+    if (!videoWidth || !videoHeight) return;
+    const nextOrientation = videoWidth >= videoHeight ? 'landscape' : 'portrait';
+    setOrientations((prev) =>
+      prev[id] === nextOrientation ? prev : { ...prev, [id]: nextOrientation }
+    );
+  };
+
+  const handleImageLoad = (id, e) => {
+    const { naturalWidth, naturalHeight } = e.currentTarget;
+    if (!naturalWidth || !naturalHeight) return;
+    const nextOrientation = naturalWidth >= naturalHeight ? 'landscape' : 'portrait';
+    setOrientations((prev) =>
+      prev[id] === nextOrientation ? prev : { ...prev, [id]: nextOrientation }
+    );
+  };
+
   return (
-    <section id="portfolio" ref={sectionRef} className="py-16 md:py-24">
+    <section id="portfolio" ref={sectionRef} className="py-12 md:py-24">
       <CustomCursor ref={cursorRef} visible={cursorVisible} />
 
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
         <SectionHeader
           eyebrow="OUR WORK — PORTFOLIO"
           title="Ideas We've Brought to Life."
-          className="mb-12"
+          className="mb-7 sm:mb-8"
         />
 
-        <div className="portfolio-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {PORTFOLIO_ITEMS.map((item, idx) => (
-            <a
-              key={item.id}
-              href="#contact"
-              onMouseEnter={() => setCursorVisible(true)}
-              onMouseLeave={() => setCursorVisible(false)}
-              className={`portfolio-card ${
-                idx % 3 === 1 ? 'portfolio-card-center' : ''
-              } group relative overflow-hidden rounded-card aspect-[16/11] bg-cinema shadow-[0_14px_40px_rgba(18,18,18,0.12)] md:cursor-none block`}
-            >
-              <img
-                src={item.image}
-                alt={item.imageAlt}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
-              />
-
-              {/* Dark gradient overlay */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-cinema/95 via-cinema/45 to-cinema/15 group-hover:from-cinema/95 group-hover:via-cinema/60 transition-colors duration-500"
-              />
-
-              {/* Top Client Pill */}
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span className="rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
-                  {item.category}
-                </span>
-                <span className="text-[11px] font-medium text-white/75">
-                  {item.client}
-                </span>
-              </div>
-
-              {/* Bottom Content */}
-              <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-lg sm:text-xl font-extrabold uppercase text-white leading-tight tracking-[-0.01em]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-white/75 line-clamp-2">
-                    {item.description}
-                  </p>
-                </div>
-
-                <span className="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-coral group-hover:border-coral transition-colors duration-300">
-                  <Play className="w-4 h-4 fill-current ml-0.5" />
-                </span>
-              </div>
-            </a>
-          ))}
+        {/* Set Switcher Tabs (horizontally scrollable on mobile) */}
+        <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 mb-8 sm:mb-12 pb-2 sm:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {PORTFOLIO_TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`shrink-0 rounded-full px-4 sm:px-5 py-2 text-xs font-semibold transition-all duration-200 inline-flex items-center ${
+                  isActive
+                    ? 'bg-charcoal dark:bg-cream text-cream dark:text-charcoal shadow-sm'
+                    : 'bg-beige/75 dark:bg-[#191816] text-charcoal/80 dark:text-cream/75 hover:bg-beige dark:hover:bg-[#24221F]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <MagneticButton
-            as="a"
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-charcoal/25 dark:border-white/25 bg-transparent hover:bg-charcoal dark:hover:bg-cream hover:text-cream dark:hover:text-charcoal text-charcoal dark:text-cream text-xs sm:text-sm font-semibold px-7 py-3 transition-colors duration-250"
-          >
-            View All Projects
-            <ArrowRight className="w-4 h-4" />
-          </MagneticButton>
+        {/* Video Bento Collage OR Natural Masonry for Image/Mixed Tabs */}
+        <div
+          key={activeTab}
+          className={`portfolio-collage max-w-[1040px] mx-auto ${
+            activeTab === 'logo-design' || activeTab === 'product-shoot'
+              ? 'columns-2 sm:columns-3 lg:columns-4 gap-2.5 sm:gap-3.5 space-y-2.5 sm:space-y-3.5'
+              : 'grid grid-cols-2 lg:grid-cols-4 auto-rows-[130px] sm:auto-rows-[195px] grid-flow-dense gap-2.5 sm:gap-3.5'
+          }`}
+        >
+          {visibleItems.map((item, idx) => {
+            const isMasonry =
+              activeTab === 'logo-design' || activeTab === 'product-shoot';
+            const isLandscape =
+              orientations[item.id] === 'landscape' ||
+              (!orientations[item.id] && item.category === 'Ad Film');
+
+            const cardLayoutClass = isMasonry
+              ? 'break-inside-avoid w-full'
+              : `${
+                  isLandscape
+                    ? 'col-span-2 row-span-1'
+                    : 'col-span-1 row-span-2'
+                } w-full h-full`;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                onMouseEnter={(e) => {
+                  setCursorVisible(true);
+                  handleVideoHover(e, true);
+                }}
+                onMouseLeave={(e) => {
+                  setCursorVisible(false);
+                  handleVideoHover(e, false);
+                }}
+                className={`portfolio-card ${cardLayoutClass} text-left group relative overflow-hidden rounded-2xl bg-cinema shadow-[0_10px_28px_rgba(18,18,18,0.12)] md:cursor-none block`}
+              >
+                {item.type === 'video' ? (
+                  <video
+                    src={`${item.src}#t=0.001`}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onLoadedMetadata={(e) => handleLoadedMetadata(item.id, e)}
+                    className={`w-full ${
+                      isMasonry ? 'h-auto' : 'h-full'
+                    } object-cover block transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
+                  />
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    onLoad={(e) => handleImageLoad(item.id, e)}
+                    className="w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                )}
+
+                {item.type === 'video' && (
+                  <>
+                    {/* Subtle Hover & Bottom Gradient Overlay */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cinema/90 via-cinema/15 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300"
+                    />
+
+                    {/* Top Play Badge */}
+                    <div className="absolute top-2.5 right-2.5 pointer-events-none">
+                      <span className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center group-hover:bg-coral group-hover:border-coral transition-colors duration-300">
+                        <Play className="w-3 h-3 fill-current ml-0.5" />
+                      </span>
+                    </div>
+
+                    {/* Bottom Info */}
+                    <div className="absolute inset-x-0 bottom-0 p-3.5 pointer-events-none">
+                      <h3 className="font-display text-xs sm:text-sm font-extrabold uppercase text-white leading-tight tracking-[-0.01em]">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
+
+      <PortfolioLightbox
+        items={visibleItems}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={(nextIdx) => setLightboxIndex(nextIdx)}
+      />
     </section>
   );
 }

@@ -83,9 +83,9 @@ export default function WhyChooseUs() {
   );
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-20">
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
-        <div className="max-w-2xl mx-auto text-center mb-14">
+    <section ref={sectionRef} className="py-12 md:py-20">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
+        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
           <SectionHeader
             eyebrow={WHY_CHOOSE_US.eyebrow}
             title={WHY_CHOOSE_US.heading}
@@ -95,7 +95,7 @@ export default function WhyChooseUs() {
           </p>
         </div>
 
-        <div className="why-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        <div className="why-grid grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-7 sm:gap-8 lg:gap-10">
           {WHY_CHOOSE_US.items.map((item) => {
             const Icon = ICON_MAP[item.icon] || Compass;
             return (
@@ -103,11 +103,11 @@ export default function WhyChooseUs() {
                 key={item.id}
                 className="flex flex-col items-center text-center group"
               >
-                <div className="why-badge w-14 h-14 rounded-full bg-beige dark:bg-[#1E1D1B] border border-charcoal/5 dark:border-white/10 flex items-center justify-center text-charcoal dark:text-cream mb-4 shadow-sm group-hover:bg-coral group-hover:text-white transition-colors duration-300">
+                <div className="why-badge w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-beige dark:bg-[#1E1D1B] border border-charcoal/5 dark:border-white/10 flex items-center justify-center text-charcoal dark:text-cream mb-3 sm:mb-4 shadow-sm group-hover:bg-coral group-hover:text-white transition-colors duration-300">
                   <Icon className="w-5 h-5" strokeWidth={1.8} />
                 </div>
 
-                <h3 className="why-text font-display text-base font-bold text-charcoal dark:text-cream mb-1.5">
+                <h3 className="why-text font-display text-sm sm:text-base font-bold text-charcoal dark:text-cream mb-1 sm:mb-1.5">
                   {item.title}
                 </h3>
 

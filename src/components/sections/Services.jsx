@@ -109,16 +109,20 @@ export default function Services({ onSelectService }) {
       <section
         id="services"
         ref={sectionRef}
-        className="py-16 md:py-20 overflow-hidden"
+        className="py-12 md:py-20 overflow-hidden"
       >
-        <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+        <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6 mb-8 sm:mb-10">
             <SectionHeader
               eyebrow="OUR SERVICES"
               title="What We Create"
               align="center"
               className="md:items-start md:text-left md:mx-0"
             />
+
+            <span className="md:hidden text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-muted dark:text-[#A8A29A]">
+              Swipe to explore →
+            </span>
 
             {/* Scroll Progress Track (Desktop) */}
             <div className="hidden md:flex flex-col items-end gap-2 pb-1">
@@ -148,7 +152,7 @@ export default function Services({ onSelectService }) {
                 return (
                   <article
                     key={service.id}
-                    className="service-card snap-start w-[320px] sm:w-[420px] lg:w-[460px] shrink-0 group bg-white/80 dark:bg-[#171615] backdrop-blur-sm rounded-card p-6 sm:p-7 border border-charcoal/5 dark:border-white/10 shadow-[0_8px_30px_rgba(24,24,24,0.03)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:-translate-y-2 hover:border-ochre/40 dark:hover:border-ochre/50 hover:shadow-[0_18px_40px_rgba(24,24,24,0.08)] transition-all duration-300 ease-out flex flex-row items-stretch justify-between gap-4 min-h-[256px]"
+                    className="service-card snap-start w-[84vw] max-w-[335px] sm:w-[420px] sm:max-w-none lg:w-[460px] shrink-0 group bg-white/80 dark:bg-[#171615] backdrop-blur-sm rounded-card p-5 sm:p-7 border border-charcoal/5 dark:border-white/10 shadow-[0_8px_30px_rgba(24,24,24,0.03)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:-translate-y-2 hover:border-ochre/40 dark:hover:border-ochre/50 hover:shadow-[0_18px_40px_rgba(24,24,24,0.08)] transition-all duration-300 ease-out flex flex-row items-stretch justify-between gap-3 sm:gap-4 min-h-[224px] sm:min-h-[256px]"
                   >
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div>

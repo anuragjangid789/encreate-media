@@ -62,9 +62,9 @@ export default function CreativeProcess() {
   );
 
   return (
-    <section id="process" ref={sectionRef} className="py-16 md:py-24">
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
-        <div className="process-header max-w-2xl mx-auto text-center mb-12 md:mb-14">
+    <section id="process" ref={sectionRef} className="py-12 md:py-24">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
+        <div className="process-header max-w-2xl mx-auto text-center mb-10 md:mb-14">
           <SectionHeader
             eyebrow={CREATIVE_PROCESS.eyebrow}
             title={CREATIVE_PROCESS.heading}
@@ -74,11 +74,11 @@ export default function CreativeProcess() {
           </p>
         </div>
 
-        <div className="process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {CREATIVE_PROCESS.steps.map((step) => (
             <article
               key={step.number}
-              className="process-card rounded-card bg-white/75 dark:bg-[#171615] border border-charcoal/5 dark:border-white/10 p-7 shadow-[0_8px_28px_rgba(24,24,24,0.03)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.3)] hover:border-ochre/40 dark:hover:border-ochre/50 transition-colors duration-300"
+              className="process-card rounded-card bg-white/75 dark:bg-[#171615] border border-charcoal/5 dark:border-white/10 p-5 sm:p-7 shadow-[0_8px_28px_rgba(24,24,24,0.03)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.3)] hover:border-ochre/40 dark:hover:border-ochre/50 transition-colors duration-300"
             >
               <div className="flex items-center justify-between mb-5">
                 <span className="process-badge inline-flex items-center justify-center w-10 h-10 rounded-full bg-beige dark:bg-[#23211E] font-display text-xs font-extrabold text-charcoal dark:text-cream">

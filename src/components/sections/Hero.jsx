@@ -87,7 +87,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative pt-2 pb-12 md:pb-16 overflow-x-clip"
+      className="relative pt-1 sm:pt-2 pb-10 md:pb-16 overflow-x-clip"
     >
       {/* Subtle ambient organic blobs behind Hero */}
       <div
@@ -99,10 +99,10 @@ export default function Hero() {
         className="hero-blob-right pointer-events-none absolute bottom-4 -right-24 w-80 h-80 rounded-full bg-sand/80 dark:bg-[#161513] -z-10"
       />
 
-      <div className="max-w-[1560px] mx-auto px-2 sm:px-3 md:px-4">
+      <div className="max-w-[1560px] mx-auto px-3 sm:px-3 md:px-4">
         <div
           ref={cardRef}
-          className="relative overflow-hidden rounded-[28px] bg-cinema h-[520px] sm:h-[580px] md:h-[650px] flex flex-col items-center justify-start shadow-[0_24px_60px_rgba(18,18,18,0.16)]"
+          className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-cinema h-[430px] sm:h-[580px] md:h-[650px] flex flex-col items-center justify-start shadow-[0_24px_60px_rgba(18,18,18,0.16)]"
         >
           {/* Showcase Image anchored to bottom, above black background */}
           <div className="hero-fade-up pointer-events-none absolute inset-x-0 bottom-0 top-0 z-10 flex items-end justify-center">
@@ -110,24 +110,24 @@ export default function Hero() {
               ref={mediaRef}
               src={heroImage}
               alt="Encreate Media creative production showcase"
-              className="w-[78%] sm:w-[75%] h-auto max-h-full object-contain object-bottom translate-y-[12%] block"
+              className="w-[94%] sm:w-[75%] h-auto max-h-full object-contain object-bottom translate-y-[12%] block"
             />
           </div>
 
           {/* Hero Content (above image) */}
-          <div className="relative z-20 max-w-3xl mx-auto text-center px-6 sm:px-12 pt-8 sm:pt-11">
+          <div className="relative z-20 max-w-3xl mx-auto text-center px-4 sm:px-12 pt-7 sm:pt-11">
             <h1
               ref={headlineRef}
-              className="font-display text-2xl sm:text-4xl md:text-[42px] lg:text-[46px] font-extrabold uppercase text-white !leading-[1.08] tracking-[0.02em]"
+              className="font-display text-[22px] sm:text-4xl md:text-[42px] lg:text-[46px] font-extrabold uppercase text-white !leading-[1.12] sm:!leading-[1.08] tracking-[0.02em]"
             >
               {HERO_CONTENT.headline}
             </h1>
 
-            <div className="hero-fade-up mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="hero-fade-up mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
               <MagneticButton
                 as="a"
                 href="#portfolio"
-                className="inline-flex items-center gap-2 rounded-full bg-coral hover:bg-coral-hover text-white text-xs sm:text-sm font-semibold px-6 py-3 transition-colors duration-200 shadow-lg shadow-coral/25"
+                className="inline-flex items-center gap-2 rounded-full bg-coral hover:bg-coral-hover text-white text-xs sm:text-sm font-semibold px-5 sm:px-6 py-2.5 sm:py-3 transition-colors duration-200 shadow-lg shadow-coral/25"
               >
                 {HERO_CONTENT.primaryCta}
                 <ArrowRight className="w-4 h-4" />
@@ -136,7 +136,7 @@ export default function Hero() {
               <MagneticButton
                 as="a"
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/5 hover:bg-white/15 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold px-6 py-3 transition-colors duration-200"
+                className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/5 hover:bg-white/15 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold px-5 sm:px-6 py-2.5 sm:py-3 transition-colors duration-200"
               >
                 {HERO_CONTENT.secondaryCta}
               </MagneticButton>

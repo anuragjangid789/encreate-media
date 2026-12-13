@@ -76,14 +76,14 @@ export default function About() {
   );
 
   return (
-    <section id="about" ref={sectionRef} className="relative py-16 md:py-24 overflow-hidden">
+    <section id="about" ref={sectionRef} className="relative py-12 md:py-24 overflow-hidden">
       <div
         aria-hidden="true"
         className="about-bg-blob pointer-events-none absolute -right-28 top-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full bg-sand/70 dark:bg-[#181715] -z-10"
       />
 
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           {/* Left: Brand Identity Illustration */}
           <div className="lg:col-span-6 relative">
             <div ref={imageWrapRef} className="relative overflow-hidden">
@@ -152,7 +152,7 @@ export default function About() {
               <MagneticButton
                 as="a"
                 href="#services"
-                className="inline-flex items-center gap-2 rounded-full bg-coral hover:bg-coral-hover text-white text-xs sm:text-sm font-semibold px-6 py-3.5 transition-colors duration-200 shadow-md shadow-coral/20"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-coral hover:bg-coral-hover text-white text-xs sm:text-sm font-semibold px-6 py-3.5 transition-colors duration-200 shadow-md shadow-coral/20"
               >
                 {ABOUT_CONTENT.cta}
                 <ArrowRight className="w-4 h-4" />

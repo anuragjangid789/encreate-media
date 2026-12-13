@@ -769,9 +769,9 @@ export const CONTACT_CONTENT = {
   subtitle:
     "Whether you're building a new brand or looking to take your existing business to the next level, we're here to help turn your vision into reality.",
   infoLabel: 'Contact Information',
-  phone: '+91 98765 43210',
-  whatsappNumber: '919876543210',
-  email: 'hello@encreatemedia.com',
+  phone: '+91 98284 72944',
+  whatsappNumber: '919828472944',
+  email: 'encreatemedia@gmail.com',
   location: 'Mumbai & Remote Worldwide',
   servicesOptions: SERVICES.map((s) => s.title),
 };

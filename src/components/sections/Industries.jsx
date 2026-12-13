@@ -34,21 +34,21 @@ export default function Industries() {
   );
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-24">
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
+    <section ref={sectionRef} className="py-12 md:py-24">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
         <SectionHeader
           eyebrow={INDUSTRIES.eyebrow}
           title={INDUSTRIES.heading}
-          className="mb-14"
+          className="mb-10 sm:mb-14"
         />
 
         <div className="industries-list grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16">
           {INDUSTRIES.items.map((item, idx) => (
             <div
               key={item.id}
-              className="industry-row group relative py-5 border-b border-charcoal/10 dark:border-white/10 flex items-baseline justify-between gap-4"
+              className="industry-row group relative py-4 sm:py-5 border-b border-charcoal/10 dark:border-white/10 flex items-baseline justify-between gap-4"
             >
-              <span className="font-display text-lg sm:text-xl font-bold text-charcoal dark:text-cream transition-all duration-300 group-hover:translate-x-2 group-hover:text-coral">
+              <span className="font-display text-base sm:text-xl font-bold text-charcoal dark:text-cream transition-all duration-300 group-hover:translate-x-2 group-hover:text-coral">
                 {item.label}
               </span>
 

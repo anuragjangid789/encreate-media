@@ -94,9 +94,27 @@ export default function Contact({ selectedService = '' }) {
     { scope: sectionRef }
   );
 
-  const onSubmit = async () => {
+  const onSubmit = async (data) => {
     setSubmitState('loading');
-    await new Promise((resolve) => setTimeout(resolve, 900));
+
+    const lines = [
+      '*New Project Enquiry — Encreate Media*',
+      `*Full Name:* ${data.fullName}`,
+      `*Email:* ${data.email}`,
+      data.phone ? `*Phone:* ${data.phone}` : null,
+      data.company ? `*Company / Brand:* ${data.company}` : null,
+      `*Service Interested In:* ${data.service}`,
+      data.budget ? `*Estimated Budget:* ${data.budget}` : null,
+      `*Project Details:* ${data.projectDetails}`,
+    ].filter(Boolean);
+
+    const whatsappUrl = `https://wa.me/${CONTACT_CONTENT.whatsappNumber}?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
+
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
     setSubmitState('success');
     reset();
     setTimeout(() => {
@@ -108,17 +126,17 @@ export default function Contact({ selectedService = '' }) {
     'w-full rounded-xl bg-cream/90 dark:bg-[#121110] border border-charcoal/10 dark:border-white/10 px-4 py-3 text-sm text-charcoal dark:text-cream placeholder:text-muted/70 dark:placeholder:text-[#A8A29A]/60 focus:outline-none focus:border-ochre focus:ring-2 focus:ring-ochre/20 transition-all';
 
   return (
-    <section id="contact" ref={sectionRef} className="py-16 md:py-24">
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12">
+    <section id="contact" ref={sectionRef} className="py-12 md:py-24">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12">
         <div
           ref={cardRef}
-          className="relative overflow-hidden rounded-[28px] bg-beige dark:bg-[#191816] border border-transparent dark:border-white/10 p-8 sm:p-10 md:p-14 shadow-[0_16px_50px_rgba(24,24,24,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+          className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-beige dark:bg-[#191816] border border-transparent dark:border-white/10 p-5 sm:p-10 md:p-14 shadow-[0_16px_50px_rgba(24,24,24,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
         >
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
             {/* Left Column: Headline & Contact Info */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-charcoal dark:text-cream leading-[1.12] tracking-[-0.02em] whitespace-pre-line">
+                <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-charcoal dark:text-cream leading-[1.12] tracking-[-0.02em] whitespace-pre-line">
                   {CONTACT_CONTENT.heading}
                 </h2>
                 <p className="mt-4 text-sm text-muted dark:text-[#A8A29A] leading-relaxed max-w-sm">
@@ -163,7 +181,7 @@ export default function Contact({ selectedService = '' }) {
                     href={`https://wa.me/${CONTACT_CONTENT.whatsappNumber}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-charcoal dark:bg-cream hover:bg-coral dark:hover:bg-coral text-cream dark:text-charcoal dark:hover:text-white text-xs font-semibold px-5 py-2.5 w-fit transition-colors duration-200"
+                    className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-charcoal dark:bg-cream hover:bg-coral dark:hover:bg-coral text-cream dark:text-charcoal dark:hover:text-white text-xs font-semibold px-5 py-3 w-full sm:w-fit transition-colors duration-200"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     Chat on WhatsApp
@@ -277,7 +295,7 @@ export default function Contact({ selectedService = '' }) {
                 <button
                   type="submit"
                   disabled={submitState === 'loading'}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-coral hover:bg-coral-hover disabled:opacity-70 text-white text-xs sm:text-sm font-semibold px-7 py-3.5 transition-all duration-200 shadow-lg shadow-coral/25 min-w-[176px]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-coral hover:bg-coral-hover disabled:opacity-70 text-white text-xs sm:text-sm font-semibold px-7 py-3.5 transition-all duration-200 shadow-lg shadow-coral/25 w-full sm:w-auto sm:min-w-[176px]"
                 >
                   {submitState === 'loading' && (
                     <>

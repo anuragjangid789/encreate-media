@@ -189,6 +189,7 @@ export default function Navbar() {
   };
 
   return (
+    <>
     <header
       ref={navRef}
       className={`sticky top-0 z-40 transition-all duration-300 ${
@@ -197,7 +198,7 @@ export default function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-container mx-auto px-5 sm:px-6 md:px-12 h-20 flex items-center justify-between">
+      <div className="max-w-container mx-auto px-4 sm:px-6 md:px-12 h-16 sm:h-20 flex items-center justify-between">
         {/* Company Logo */}
         <a
           href="#home"
@@ -207,12 +208,12 @@ export default function Navbar() {
           <img
             src={logo}
             alt="Encreate Media"
-            className="h-[51px] sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left block dark:hidden"
+            className="h-11 sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left block dark:hidden"
           />
           <img
             src={logoDark}
             alt="Encreate Media"
-            className="h-[51px] sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left hidden dark:block"
+            className="h-11 sm:h-[59px] md:h-[75px] w-auto object-contain scale-110 origin-left hidden dark:block"
           />
         </a>
 
@@ -268,22 +269,23 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile Full-Screen Drawer */}
+      {/* Mobile Full-Screen Drawer (outside header so backdrop-blur never traps fixed positioning) */}
       <div
         ref={drawerRef}
-        className="fixed inset-0 z-50 bg-cream/98 dark:bg-[#0E0E0E]/98 backdrop-blur-xl flex flex-col justify-between p-6 md:hidden opacity-0 invisible"
+        className="fixed inset-0 z-50 bg-cream dark:bg-[#0E0E0E] flex flex-col justify-between px-4 py-3 pb-8 md:hidden opacity-0 invisible"
       >
         <div className="flex items-center justify-between h-14">
           <img
             src={logo}
             alt="Encreate Media"
-            className="h-[51px] w-auto object-contain block dark:hidden"
+            className="h-11 w-auto object-contain block dark:hidden"
           />
           <img
             src={logoDark}
             alt="Encreate Media"
-            className="h-[51px] w-auto object-contain hidden dark:block"
+            className="h-11 w-auto object-contain hidden dark:block"
           />
           <button
             type="button"
@@ -295,7 +297,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <nav className="flex flex-col gap-6 my-auto">
+        <nav className="flex flex-col gap-5 my-auto px-2">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -308,7 +310,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="mobile-nav-item pb-4">
+        <div className="mobile-nav-item px-2">
           <a
             href="#contact"
             onClick={() => toggleMobileMenu(false)}
@@ -318,6 +320,6 @@ export default function Navbar() {
           </a>
         </div>
       </div>
-    </header>
+    </>
   );
 }
