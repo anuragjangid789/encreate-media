@@ -27,34 +27,6 @@ export default function Portfolio() {
     return () => clearTimeout(id);
   }, [activeTab, orientations]);
 
-  // On touch/mobile devices, auto-play videos gently as they enter viewport
-  useEffect(() => {
-    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
-    if (!isTouchDevice) return undefined;
-
-    const videos = Array.from(
-      document.querySelectorAll('.portfolio-collage video')
-    );
-    if (videos.length === 0) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-
-    videos.forEach((v) => observer.observe(v));
-    return () => observer.disconnect();
-  }, [activeTab]);
-
   // Floating "VIEW" cursor tracking with gsap.quickTo
   useEffect(() => {
     const cursorEl = cursorRef.current;
@@ -103,6 +75,7 @@ export default function Portfolio() {
   );
 
   const handleVideoHover = (e, play) => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     const video = e.currentTarget.querySelector('video');
     if (!video) return;
     if (play) {
