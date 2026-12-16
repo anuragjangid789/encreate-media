@@ -20,9 +20,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream text-charcoal dark:bg-[#0E0E0E] dark:text-cream flex flex-col">
+      <OpeningCanvas />
       <Navbar />
       <main className="flex-1">
-        <OpeningCanvas />
         <Hero />
         <MarqueeBand />
         <About />

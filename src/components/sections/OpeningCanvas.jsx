@@ -29,6 +29,7 @@ const MOBILE_FRAMES = sortFrameUrls(mobileFrameModules);
 
 export default function OpeningCanvas() {
   const sectionRef = useRef(null);
+  const stickyRef = useRef(null);
   const canvasRef = useRef(null);
   const hintRef = useRef(null);
   const imagesRef = useRef([]);
@@ -74,11 +75,11 @@ export default function OpeningCanvas() {
   useEffect(() => {
     const resizeCanvas = () => {
       const canvas = canvasRef.current;
-      const section = sectionRef.current;
-      if (!canvas || !section) return;
+      const container = stickyRef.current;
+      if (!canvas || !container) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = section.getBoundingClientRect();
+      const rect = container.getBoundingClientRect();
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       drawFrame(currentFrameRef.current);
@@ -127,11 +128,9 @@ export default function OpeningCanvas() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: () => (window.innerWidth >= 640 ? 'top 80px' : 'top 64px'),
-            end: () => (window.innerWidth >= 768 ? '+=2400' : '+=1600'),
-            pin: true,
+            start: 'top top',
+            end: 'bottom bottom',
             scrub: 0.4,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
@@ -159,7 +158,7 @@ export default function OpeningCanvas() {
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: () => (window.innerWidth >= 640 ? 'top 80px' : 'top 64px'),
+              start: 'top top',
               end: '+=220',
               scrub: true,
             },
@@ -176,20 +175,25 @@ export default function OpeningCanvas() {
     <section
       ref={sectionRef}
       aria-label="Encreate Media Opening Showcase"
-      className="relative w-full h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] bg-cinema overflow-hidden"
+      className="relative w-full shrink-0 h-[calc(100dvh+1600px)] md:h-[calc(100dvh+2400px)] motion-reduce:h-[100dvh] bg-cinema"
     >
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full block"
-      />
-
-      {/* Subtle Scroll Hint */}
       <div
-        ref={hintRef}
-        className="pointer-events-none absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap w-max rounded-full bg-cinema/75 backdrop-blur-md border border-white/20 px-4 sm:px-5 py-2 sm:py-2.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-xl"
+        ref={stickyRef}
+        className="sticky top-0 w-full h-[100dvh] overflow-hidden"
       >
-        <span>Scroll to Explore</span>
-        <ChevronDown className="w-3.5 h-3.5 text-coral shrink-0 animate-bounce" />
+        <canvas
+          ref={canvasRef}
+          className="w-full h-full block"
+        />
+
+        {/* Subtle Scroll Hint */}
+        <div
+          ref={hintRef}
+          className="pointer-events-none absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap w-max rounded-full bg-cinema/75 backdrop-blur-md border border-white/20 px-4 sm:px-5 py-2 sm:py-2.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-xl"
+        >
+          <span>Scroll to Explore</span>
+          <ChevronDown className="w-3.5 h-3.5 text-coral shrink-0 animate-bounce" />
+        </div>
       </div>
     </section>
   );
