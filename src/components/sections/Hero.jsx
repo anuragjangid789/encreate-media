@@ -20,7 +20,14 @@ export default function Hero() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        const tl = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 82%',
+            once: true,
+          },
+        });
 
         tl.fromTo(
           cardRef.current,
@@ -87,7 +94,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative pt-1 sm:pt-2 pb-10 md:pb-16 overflow-x-clip"
+      className="relative pt-6 sm:pt-10 pb-10 md:pb-16 overflow-x-clip"
     >
       {/* Subtle ambient organic blobs behind Hero */}
       <div
@@ -126,7 +133,7 @@ export default function Hero() {
             <div className="hero-fade-up mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
               <MagneticButton
                 as="a"
-                href="#portfolio"
+                href="#services"
                 className="inline-flex items-center gap-2 rounded-full bg-coral hover:bg-coral-hover text-white text-xs sm:text-sm font-semibold px-5 sm:px-6 py-2.5 sm:py-3 transition-colors duration-200 shadow-lg shadow-coral/25"
               >
                 {HERO_CONTENT.primaryCta}
