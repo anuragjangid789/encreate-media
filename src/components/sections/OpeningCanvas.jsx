@@ -186,10 +186,10 @@ export default function OpeningCanvas() {
       {/* Subtle Scroll Hint */}
       <div
         ref={hintRef}
-        className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full bg-cinema/65 backdrop-blur-md border border-white/15 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90 shadow-lg"
+        className="pointer-events-none absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap w-max rounded-full bg-cinema/75 backdrop-blur-md border border-white/20 px-4 sm:px-5 py-2 sm:py-2.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-xl"
       >
         <span>Scroll to Explore</span>
-        <ChevronDown className="w-3.5 h-3.5 text-coral animate-bounce" />
+        <ChevronDown className="w-3.5 h-3.5 text-coral shrink-0 animate-bounce" />
       </div>
     </section>
   );
